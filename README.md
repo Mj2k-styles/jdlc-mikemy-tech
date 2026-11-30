@@ -1,6 +1,6 @@
 # jdlc-mikemy.tech
 
-Site de **Mikemy Tech** — astuces code, IA et outils numériques pour étudiants et débutants, par Jean Mikemy.
+Site de **Mikemy Tech** — astuces code, IA et outils numériques pour étudiants et débutants, par Jean De La Croix MIKEMY NTSIBA.
 
 🌐 https://jdlc-mikemy.tech
 
