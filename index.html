@@ -148,6 +148,11 @@ h2{font-size:clamp(28px,4.2vw,40px);font-weight:800;line-height:1.15;margin-top:
 
 footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
 footer a{color:var(--text)}
+.video-wrap{margin-top:36px;display:grid;gap:22px;align-items:center}
+@media (min-width:860px){.video-wrap{grid-template-columns:minmax(0,440px) 1fr}}
+.video-wrap video{width:100%;aspect-ratio:1/1;border-radius:22px;border:1px solid rgba(46,196,182,.35);background:#0b1426;box-shadow:0 20px 60px rgba(0,0,0,.45);display:block}
+.video-wrap h3{font-size:1.25rem;font-weight:800}
+.video-wrap p{color:var(--muted);margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -245,6 +250,17 @@ footer a{color:var(--text)}
           <li><span>Engagement</span>Président de la Commission Communication · BDE-DIT</li>
           <li><span>Langues</span>Français · English · Lingala</li>
         </ul>
+      </div>
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata" poster="assets/presentation-poster.jpg" aria-label="Vidéo de présentation de Jean De La Croix MIKEMY NTSIBA">
+          <source src="assets/presentation.mp4" type="video/mp4">
+          Ton navigateur ne peut pas lire cette vidéo. <a href="assets/presentation.mp4">Télécharge-la ici</a>.
+        </video>
+        <div>
+          <div class="eyebrow">En vidéo</div>
+          <h3>Mon parcours en 47 secondes</h3>
+          <p>De Dolisie à Dakar, du droit des affaires au Big Data : découvre en une minute qui je suis, ce que je construis et pourquoi j'ai lancé Mikemy Tech.</p>
+        </div>
       </div>
     </section>
 
