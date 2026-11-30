@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jdlc-mikemy.tech/sitemap.xml
