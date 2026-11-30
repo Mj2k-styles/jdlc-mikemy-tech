@@ -143,6 +143,12 @@ h2{font-size:clamp(28px,4.2vw,40px);font-weight:800;line-height:1.15;margin-top:
 .facts li span{display:block;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 
 .cta{text-align:center}
+.svc-ico{font-size:30px;line-height:1;margin-bottom:12px}
+.card.svc{display:flex;flex-direction:column}.card.svc .more{margin-top:auto;padding-top:14px}
+.steps{list-style:none;padding:0;margin:28px 0 8px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps li{border-left:3px solid var(--amber,#F7B733);padding:8px 14px;background:rgba(15,23,42,.5);border-radius:0 12px 12px 0}
+.steps b{display:block;color:var(--text);margin-bottom:4px}.steps span{color:var(--muted);font-size:15px}
+.dv{background:linear-gradient(135deg,#F7B733,#e08e0b)}
 .btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:14px 22px;border-radius:99px;background:var(--teal);color:#04111a;font-weight:800}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:8px}
@@ -164,6 +170,7 @@ footer a{color:var(--text)}
     <a class="brand" href="/" aria-label="Mikemy Tech, accueil">MIKEMY <span>TECH</span></a>
     <nav aria-label="Navigation principale">
       <a href="#astuces">Astuces</a>
+      <a href="#services">Services</a>
       <a href="#realisations">Réalisations</a>
       <a href="#a-propos">À propos</a>
       <a href="#contact">Contact</a>
@@ -176,13 +183,17 @@ footer a{color:var(--text)}
         <img class="avatar" src="assets/jean-mikemy.webp" width="148" height="148" alt="Portrait de Jean De La Croix MIKEMY NTSIBA, fondateur de Mikemy Tech">
         <div class="tag">Code · IA · Astuces tech</div>
         <h1>MIKEMY <span>TECH</span></h1>
-        <p class="lead">Des astuces <strong>simples et utiles</strong> pour apprendre le code, l'IA et les outils numériques — pensées pour les <strong>étudiants et débutants</strong>. Par Jean De La Croix MIKEMY NTSIBA, développeur Fullstack &amp; Data Engineer à Dakar.</p>
+        <p class="lead">Des astuces <strong>simples et utiles</strong> pour apprendre le code, l'IA et les outils numériques — pensées pour les <strong>étudiants et débutants</strong> — et un accompagnement sur mesure pour tes projets informatiques. Par Jean De La Croix MIKEMY NTSIBA, développeur Fullstack &amp; Data Engineer à Dakar.</p>
       </div>
 
       <div class="links" id="liens" aria-label="Mes liens">
         <a class="link primary" href="https://whatsapp.com/channel/0029VbEgXr0ATRSsMzEqVd1j" target="_blank" rel="noopener">
           <span class="ico wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span>
           <span><b>Chaîne WhatsApp</b><small>Une astuce tech, directement sur ton téléphone</small></span><span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="link" href="#services">
+          <span class="ico dv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9zm11 15H4v-5h5v1h6v-1h5zm0-7h-5v-1H9v1H4V8h16z"/></svg></span>
+          <span><b>Services &amp; devis</b><small>Site, appli, accompagnement, formation, déploiement</small></span><span class="go" aria-hidden="true">→</span>
         </a>
         <a class="link" href="https://www.youtube.com/@mikemytech" target="_blank" rel="noopener">
           <span class="ico yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></span>
@@ -225,6 +236,26 @@ footer a{color:var(--text)}
         <article class="card"><div class="num">03</div><h3>Productivité</h3><p>Raccourcis, Drive, Word, Excel, organisation : gagner du temps au quotidien.</p></article>
         <article class="card"><div class="num">04</div><h3>Carrière tech</h3><p>Stage, LinkedIn, portfolio GitHub, freelance : ce qui marche vraiment, du vécu.</p></article>
       </div>
+    </section>
+
+    <section id="services" aria-labelledby="t-services">
+      <div class="eyebrow">Services</div>
+      <h2 id="t-services">Ton projet informatique, de l'idée à la mise en ligne.</h2>
+      <p class="sub">Pour les étudiants, les entrepreneurs, les associations et les entreprises. Chaque projet est unique : le devis se discute selon ta demande.</p>
+      <div class="grid">
+        <article class="card svc"><div class="svc-ico" aria-hidden="true">🌐</div><h3>Site vitrine</h3><p>Un site moderne, rapide et adapté au mobile pour présenter ton activité, ton association ou ton CV. Nom de domaine et mise en ligne inclus.</p><div class="chips"><span class="chip">Responsive</span><span class="chip">SEO</span><span class="chip">Nom de domaine</span></div><a class="more" href="https://wa.me/242055941202?text=Bonjour%20Mikemy%20Tech%20%F0%9F%91%8B%20Je%20souhaite%20un%20devis%20pour%20%3A%20Site%20vitrine.%0AMon%20projet%20%3A%20" target="_blank" rel="noopener">Demander un devis →</a></article>
+        <article class="card svc"><div class="svc-ico" aria-hidden="true">⚙️</div><h3>Application web</h3><p>Une application sur mesure : espace membres, tableau de bord, gestion, paiement… du cahier des charges jusqu'à la mise en production.</p><div class="chips"><span class="chip">Fullstack</span><span class="chip">Base de données</span><span class="chip">API</span></div><a class="more" href="https://wa.me/242055941202?text=Bonjour%20Mikemy%20Tech%20%F0%9F%91%8B%20Je%20souhaite%20un%20devis%20pour%20%3A%20Application%20web.%0AMon%20projet%20%3A%20" target="_blank" rel="noopener">Demander un devis →</a></article>
+        <article class="card svc"><div class="svc-ico" aria-hidden="true">🧭</div><h3>Accompagnement de projet</h3><p>Tu as un projet informatique ? Je t'aide à le cadrer, choisir les bons outils, avancer étape par étape et te débloquer — tu progresses en le construisant.</p><div class="chips"><span class="chip">Coaching</span><span class="chip">Revue de code</span><span class="chip">Méthode</span></div><a class="more" href="https://wa.me/242055941202?text=Bonjour%20Mikemy%20Tech%20%F0%9F%91%8B%20Je%20souhaite%20un%20devis%20pour%20%3A%20Accompagnement%20de%20projet.%0AMon%20projet%20%3A%20" target="_blank" rel="noopener">Demander un devis →</a></article>
+        <article class="card svc"><div class="svc-ico" aria-hidden="true">🐍</div><h3>Formation Python & Data</h3><p>Des séances adaptées à ton niveau : bases de Python, analyse de données, pandas, SQL, visualisation. Individuel ou en groupe.</p><div class="chips"><span class="chip">Python</span><span class="chip">Data</span><span class="chip">SQL</span></div><a class="more" href="https://wa.me/242055941202?text=Bonjour%20Mikemy%20Tech%20%F0%9F%91%8B%20Je%20souhaite%20un%20devis%20pour%20%3A%20Formation%20Python%20%26%20Data.%0AMon%20projet%20%3A%20" target="_blank" rel="noopener">Demander un devis →</a></article>
+        <article class="card svc"><div class="svc-ico" aria-hidden="true">🚀</div><h3>Déploiement</h3><p>Mise en ligne de ton site ou de ton appli sur un serveur : VPS, Docker, nom de domaine, HTTPS et déploiement automatique.</p><div class="chips"><span class="chip">VPS</span><span class="chip">Docker</span><span class="chip">CI/CD</span></div><a class="more" href="https://wa.me/242055941202?text=Bonjour%20Mikemy%20Tech%20%F0%9F%91%8B%20Je%20souhaite%20un%20devis%20pour%20%3A%20D%C3%A9ploiement.%0AMon%20projet%20%3A%20" target="_blank" rel="noopener">Demander un devis →</a></article>
+      </div>
+      <ol class="steps">
+        <li><b>1. On échange</b><span>Tu m'expliques ton besoin sur WhatsApp ou par e-mail.</span></li>
+        <li><b>2. Devis sur mesure</b><span>Je te propose une solution, un délai et un prix adaptés.</span></li>
+        <li><b>3. Réalisation</b><span>J'avance avec toi, avec des points réguliers.</span></li>
+        <li><b>4. Livraison &amp; suivi</b><span>Mise en ligne, prise en main et suivi après livraison.</span></li>
+      </ol>
+      <div style="text-align:center"><a class="btn" href="https://wa.me/242055941202?text=Bonjour%20Mikemy%20Tech%20%F0%9F%91%8B%20J%27ai%20un%20projet%20informatique%20et%20je%20souhaite%20un%20devis.%0AMon%20projet%20%3A%20" target="_blank" rel="noopener">💬 Demander un devis sur WhatsApp</a></div>
     </section>
 
     <section id="realisations" aria-labelledby="t-real">
@@ -272,8 +303,9 @@ footer a{color:var(--text)}
     <section id="contact" class="cta" aria-labelledby="t-contact">
       <div class="eyebrow">Contact</div>
       <h2 id="t-contact">Un projet, une collaboration, une question ?</h2>
-      <p class="sub" style="margin-left:auto;margin-right:auto">Ouvert aux stages, missions freelance et collaborations dans la fintech, la e-santé et la data.</p>
-      <a class="btn" href="mailto:support@jdlc-mikemy.tech">✉ support@jdlc-mikemy.tech</a>
+      <p class="sub" style="margin-left:auto;margin-right:auto">Site vitrine, application web, accompagnement, formation ou déploiement : parlons de ton projet. Ouvert aussi aux stages et collaborations dans la fintech, la e-santé et la data.</p>
+      <a class="btn" href="https://wa.me/242055941202?text=Bonjour%20Mikemy%20Tech%20%F0%9F%91%8B%20J%27ai%20un%20projet%20informatique%20et%20je%20souhaite%20un%20devis.%0AMon%20projet%20%3A%20" target="_blank" rel="noopener">💬 WhatsApp : demander un devis</a>
+      <a class="btn ghost" href="mailto:support@jdlc-mikemy.tech">✉ support@jdlc-mikemy.tech</a>
       <a class="btn ghost" href="https://whatsapp.com/channel/0029VbEgXr0ATRSsMzEqVd1j" target="_blank" rel="noopener">Suivre la chaîne</a>
     </section>
   </main>
