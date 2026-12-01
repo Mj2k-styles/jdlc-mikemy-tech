@@ -16,7 +16,8 @@
 <main>
   <section id="connexion" class="carte" style="max-width:440px;margin:30px auto">
     <h2>Accès animateur</h2>
-    <label>Code admin<input id="token" type="password" autocomplete="current-password"></label>
+    <label>Code admin<input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="32 caractères (chiffres et lettres a à f)"></label>
+    <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="voir" style="width:auto;margin:0"> Afficher le code</label>
     <p id="err" class="erreur" hidden></p>
     <button id="go" class="btn">Voir les résultats</button>
   </section>
@@ -57,10 +58,11 @@
     rendre();
   }
   $("go").onclick = async () => {
-    token = $("token").value.trim();
+    token = $("token").value.toLowerCase().replace(/[^0-9a-f]/g, "");
     try { await charger(); try { sessionStorage.setItem("eval-admin", token); } catch {} }
     catch (e) { $("err").textContent = e.message; $("err").hidden = false; }
   };
+  $("voir").onchange = (e) => { $("token").type = e.target.checked ? "text" : "password"; };
   $("token").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
   if (token) charger().catch(() => {});
   $("maj").onclick = () => charger().catch((e) => alert(e.message));
