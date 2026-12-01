@@ -73,3 +73,7 @@ table.adm th{color:var(--muted);font-weight:600;font-size:12px;text-transform:up
 table.adm tr:hover td{background:var(--card2)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 16px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:28px}.stat span{color:var(--muted);font-size:13px}
+
+pre.sol.algo{margin:0 0 18px;font-size:14px;line-height:1.55;white-space:pre}
+.valeur{display:block;font-weight:600;max-width:360px}
+.valeur input{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:18px}

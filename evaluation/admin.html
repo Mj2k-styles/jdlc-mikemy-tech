@@ -53,7 +53,7 @@
     const r = await fetch("/api/eval/resultats", { headers: { Authorization: "Bearer " + token } });
     if (r.status === 401) throw new Error("Code admin incorrect.");
     if (!r.ok) throw new Error("Serveur indisponible (" + r.status + ").");
-    lignes = (await r.json()).resultats;
+    lignes = (await r.json()).resultats.filter((l) => l.evaluation === window.EVALUATION.id);
     $("connexion").hidden = true; $("tableau").hidden = false;
     rendre();
   }
@@ -89,7 +89,7 @@
     // réussite par question (sur toutes les tentatives)
     $("parq").innerHTML = Q.map((q, i) => {
       const pts = lignes.map((l) => (l.details.find((d) => d.q === i + 1) || {}).points || 0);
-      const max = q.type === "code" ? 3 : 1;
+      const max = q.type === "valeur" ? 2 : 1;
       const taux = pts.length ? Math.round(pts.reduce((s, p) => s + p, 0) * 100 / (max * pts.length)) : 0;
       const col = taux >= 70 ? "var(--green)" : taux >= 40 ? "var(--gold)" : "var(--red)";
       return `<div style="display:flex;align-items:center;gap:10px;margin:4px 0"><span style="width:40px">Q${i + 1}</span><div style="flex:1;height:8px;background:var(--card2);border-radius:9px;overflow:hidden"><div style="width:${taux}%;height:100%;background:${col}"></div></div><span style="width:44px;text-align:right">${taux} %</span><span style="width:220px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(q.theme)} · ${esc(q.question.split("\n")[0])}</span></div>`;
@@ -109,9 +109,9 @@
     d.innerHTML = `<h2>${esc(l.nom)} · ${String(l.note).replace(".", ",")}/20</h2><p class="petit">${esc(l.email)} · ${fmtDate(l.date)} · ${fmtDuree(l.duree_s)}</p>` +
       l.details.map((x) => {
         const q = Q[x.q - 1]; if (!q) return "";
-        const max = x.type === "code" ? 3 : 1;
+        const max = q.type === "valeur" ? 2 : 1;
         const cls = x.points >= max ? "ok" : x.points > 0 ? "mi" : "ko";
-        let rep = x.type === "qcm" ? (x.reponse === null ? "<i>sans réponse</i>" : esc(q.choix[x.reponse])) : `<pre class="sol">${esc(x.reponse)}</pre>`;
+        let rep = x.type === "qcm" ? (x.reponse === null ? "<i>sans réponse</i>" : esc(q.choix[x.reponse])) : (x.reponse === null ? "<i>sans réponse</i>" : `Réponse tapée : <b>${esc(x.reponse)}</b> · attendu : ${esc(q.attendus[0])}`);
         return `<div style="margin:10px 0"><b>Q${x.q}</b> <span class="badge ${cls}">${String(x.points).replace(".", ",")}/${max}</span> <span class="petit">${esc(q.theme)}</span><div class="rep-ligne">${rep}</div></div>`;
       }).join("");
     d.scrollIntoView({ behavior: "smooth" });
