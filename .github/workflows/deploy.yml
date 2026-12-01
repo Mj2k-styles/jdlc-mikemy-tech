@@ -14,7 +14,7 @@ jobs:
       - name: Envoyer les fichiers sur le serveur
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -avz --delete --exclude=".git*" --exclude="LISEZMOI.md" --exclude="README.md" --exclude="_headers"
+          switches: -avz --delete --exclude=".git*" --exclude="LISEZMOI.md" --exclude="README.md" --exclude="_headers" --exclude="server"
           path: ./
           remote_path: ${{ secrets.VPS_PATH }}
           remote_host: ${{ secrets.VPS_HOST }}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluation Algorithmique L1 · Mikemy Tech</title>
+<meta name="description" content="Entraîne-toi sur l'algorithmique et Python : QCM et exercices de code corrigés automatiquement.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">MIKEMY <span>TECH</span></a>
+  <span class="tag">Évaluation · Algorithmique L1</span>
+</header>
+
+<main id="app">
+  <!-- Accueil -->
+  <section id="ecran-accueil" class="ecran">
+    <div class="hero">
+      <p class="kicker">APRÈS LE WEBINAIRE</p>
+      <h1>Teste ce que tu as appris en algorithmique</h1>
+      <p class="lead">15 questions de cours et 5 exercices de code en Python, corrigés automatiquement. À la fin, tu vois ton score et toutes les solutions expliquées.</p>
+      <ul class="infos">
+        <li><b>20</b> questions</li>
+        <li><b>≈ 40</b> minutes</li>
+        <li><b>/20</b> note finale</li>
+      </ul>
+    </div>
+    <form id="form-inscription" class="carte" novalidate>
+      <h2>Commencer</h2>
+      <label>Nom complet
+        <input id="nom" name="nom" autocomplete="name" required maxlength="80" placeholder="ex : Awa Diop">
+      </label>
+      <label>Adresse email
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="ex : awa.diop@exemple.com">
+      </label>
+      <p class="petit">Ton nom, ton email et ton score sont transmis à l'animateur du webinaire pour suivre la progression de la promo. Ils ne sont ni publiés ni partagés.</p>
+      <p id="erreur-form" class="erreur" hidden></p>
+      <button type="submit" class="btn">Commencer l'évaluation →</button>
+      <p id="reprise" class="petit" hidden></p>
+    </form>
+  </section>
+
+  <!-- Questions -->
+  <section id="ecran-quiz" class="ecran" hidden>
+    <div class="barre">
+      <div class="progression"><div id="progress"></div></div>
+      <span id="compteur"></span>
+      <span id="chrono" class="chrono"></span>
+    </div>
+    <article id="question" class="carte"></article>
+    <nav class="nav">
+      <button id="btn-prec" class="btn ghost">← Précédente</button>
+      <div id="pastilles" class="pastilles"></div>
+      <button id="btn-suiv" class="btn">Suivante →</button>
+    </nav>
+  </section>
+
+  <!-- Résultats -->
+  <section id="ecran-resultats" class="ecran" hidden>
+    <div class="carte score-carte">
+      <p class="kicker">RÉSULTAT</p>
+      <div class="score"><span id="note"></span><small>/20</small></div>
+      <p id="detail-score" class="lead"></p>
+      <p id="message-score"></p>
+      <p id="statut-envoi" class="petit"></p>
+    </div>
+    <h2 class="titre-corrige">Corrigé détaillé</h2>
+    <div id="corrige"></div>
+    <div class="carte fin">
+      <p>Pour progresser : refais les exercices ratés sans regarder la solution, puis viens poser tes questions sur le Discord de la communauté.</p>
+      <a class="btn" href="https://discord.gg/ce8BvQD6w" target="_blank" rel="noopener">Rejoindre le Discord</a>
+      <button id="btn-recommencer" class="btn ghost">Recommencer</button>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">Mikemy Tech · <a href="../">jdlc-mikemy.tech</a></footer>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
