@@ -5,7 +5,7 @@
   const CLE = "eval:" + EV.id;
   const PTS = (q) => (q.type === "valeur" ? 2 : 1);
   const norm = (v) => String(v ?? "").trim().toLowerCase().replace(/[\s"«»']/g, "").replace(/\.$/, "").replace(",", ".");
-  const juste = (q, v) => q.attendus.some((a) => norm(a) === norm(v));
+  const juste = (q, v) => window.CORRIGER(q, v);
   const TOTAL = Q.reduce((s, q) => s + PTS(q), 0);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

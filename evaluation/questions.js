@@ -226,3 +226,20 @@ window.EVALUATION = {
     },
   ],
 };
+
+// Correcteur des questions « valeur », partagé par app.js et admin.html.
+// Accepte la valeur seule (« 9 ») ou entourée de texte (« max = 9 », « 3 admis ») :
+// pour une réponse attendue numérique, on prend le dernier nombre écrit.
+window.CORRIGER = function (q, v) {
+  const norm = (s) => String(s ?? "").trim().toLowerCase().replace(/[\s"«»'’]/g, "").replace(/\.$/, "").replace(",", ".");
+  const brut = String(v ?? "").trim();
+  if (!brut) return false;
+  if (q.attendus.some((a) => norm(a) === norm(brut))) return true;
+  const nums = brut.replace(/(\d),(\d)/g, "$1.$2").match(/-?\d+(?:\.\d+)?/g);
+  if (nums) {
+    const dernier = Number(nums[nums.length - 1]);
+    if (q.attendus.some((a) => !isNaN(Number(a)) && Number(a) === dernier)) return true;
+  }
+  const mots = brut.toLowerCase().split(/[^a-zà-ÿ]+/).filter(Boolean);
+  return q.attendus.some((a) => isNaN(Number(a)) && mots.includes(a.toLowerCase()));
+};

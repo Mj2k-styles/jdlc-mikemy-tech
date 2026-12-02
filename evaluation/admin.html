@@ -53,7 +53,7 @@
     const r = await fetch("/api/eval/resultats", { headers: { Authorization: "Bearer " + token } });
     if (r.status === 401) throw new Error("Code admin incorrect.");
     if (!r.ok) throw new Error("Serveur indisponible (" + r.status + ").");
-    lignes = (await r.json()).resultats.filter((l) => l.evaluation === window.EVALUATION.id);
+    lignes = (await r.json()).resultats.filter((l) => l.evaluation === window.EVALUATION.id).map(recorriger);
     $("connexion").hidden = true; $("tableau").hidden = false;
     rendre();
   }
@@ -106,22 +106,42 @@
 
   function detail(l) {
     const d = $("detail"); d.hidden = false;
-    d.innerHTML = `<h2>${esc(l.nom)} · ${String(l.note).replace(".", ",")}/20</h2><p class="petit">${esc(l.email)} · ${fmtDate(l.date)} · ${fmtDuree(l.duree_s)}</p>` +
+    d.innerHTML = `<h2>${esc(l.nom)} · ${String(l.note).replace(".", ",")}/20</h2>${l.note !== l.note_origine ? `<p class="petit">Note recalculée (note enregistrée à l'envoi : ${String(l.note_origine).replace(".", ",")}/20)</p>` : ""}<p class="petit">${esc(l.email)} · ${fmtDate(l.date)} · ${fmtDuree(l.duree_s)}</p>` +
       l.details.map((x) => {
         const q = Q[x.q - 1]; if (!q) return "";
         const max = q.type === "valeur" ? 2 : 1;
         const cls = x.points >= max ? "ok" : x.points > 0 ? "mi" : "ko";
         let rep = x.type === "qcm" ? (x.reponse === null ? "<i>sans réponse</i>" : esc(q.choix[x.reponse])) : (x.reponse === null ? "<i>sans réponse</i>" : `Réponse tapée : <b>${esc(x.reponse)}</b> · attendu : ${esc(q.attendus[0])}`);
-        return `<div style="margin:10px 0"><b>Q${x.q}</b> <span class="badge ${cls}">${String(x.points).replace(".", ",")}/${max}</span> <span class="petit">${esc(q.theme)}</span><div class="rep-ligne">${rep}</div></div>`;
+        return `<div style="margin:10px 0"><b>Q${x.q}</b> <span class="badge ${cls}">${String(x.points).replace(".", ",")}/${max}</span> <span class="petit">${esc(q.theme)}${x.recorrige ? " · recorrigée" : ""}</span><div class="rep-ligne">${rep}</div></div>`;
       }).join("");
     d.scrollIntoView({ behavior: "smooth" });
   }
 
+  // Recorrige les questions « valeur » avec le correcteur actuel (plus tolérant sur le format).
+  function recorriger(l) {
+    let pts = 0;
+    l.details.forEach((d) => {
+      const q = Q[d.q - 1]; if (!q) return;
+      if (q.type === "valeur") {
+        const avant = d.points;
+        d.points = window.CORRIGER(q, d.reponse) ? 2 : 0;
+        if (d.points !== avant) d.recorrige = true;
+      }
+      pts += Number(d.points) || 0;
+    });
+    l.note_origine = l.note;
+    l.points = pts;
+    l.note = Math.round(pts / l.total * 200) / 10;
+    return l;
+  }
+
   $("csv").onclick = () => {
     const sep = ";";
-    const entete = ["date", "nom", "email", "note_sur_20", "points", "total", "duree_s", ...Q.map((_, i) => "Q" + (i + 1))];
-    const lignesCsv = lignes.map((l) => [l.date, l.nom, l.email, String(l.note).replace(".", ","), l.points, l.total, l.duree_s,
-      ...Q.map((_, i) => String((l.details.find((d) => d.q === i + 1) || {}).points ?? "").replace(".", ","))]);
+    const entete = ["date", "nom", "email", "note_sur_20", "note_enregistree", "points", "total", "duree_s", ...Q.map((_, i) => "Q" + (i + 1)), ...Q.map((_, i) => "R" + (i + 1))];
+    const repTexte = (l, i) => { const d = l.details.find((x) => x.q === i + 1); const q = Q[i]; if (!d || d.reponse === null || d.reponse === undefined) return ""; return q.type === "qcm" ? (q.choix[d.reponse] ?? d.reponse) : d.reponse; };
+    const lignesCsv = lignes.map((l) => [l.date, l.nom, l.email, String(l.note).replace(".", ","), String(l.note_origine).replace(".", ","), l.points, l.total, l.duree_s,
+      ...Q.map((_, i) => String((l.details.find((d) => d.q === i + 1) || {}).points ?? "").replace(".", ",")),
+      ...Q.map((_, i) => repTexte(l, i))]);
     const csv = "﻿" + [entete, ...lignesCsv].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(sep)).join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
